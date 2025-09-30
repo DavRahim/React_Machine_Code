@@ -1,4 +1,5 @@
 import "./App.css";
+import ClickOutsideDropdown from "./components/projects/2.OutSideClick";
 import Counter from "./components/projects/Counter";
 
 function App() {
@@ -12,8 +13,8 @@ function App() {
         </div>
       </header>
       <main>
-        <Counter />
-        {/* <ClickOutsideDropdown /> */}
+        {/* <Counter /> */}
+        <ClickOutsideDropdown />
         {/* <InlineEditableInput /> */}
         {/* <TempConverter /> */}
         {/* <OtpInput /> */}
