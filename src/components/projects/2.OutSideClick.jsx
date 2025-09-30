@@ -1,17 +1,27 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Button } from '../ui/button'
 import { ChevronDown } from 'lucide-react'
 
 export default function ClickOutsideDropdown() {
-
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);
-
     const toggleDropdown = () => setIsOpen(!isOpen)
+    useEffect(() => {
+        if (!isOpen) return;
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setIsOpen(false)
+            }
+        }
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside)
+        }
+    }, [isOpen])
     return (
         <div className='flex flex-col pt-[150px] justify-center bg-gray-50'>
             <h1 className=''> Close Dropdown On Outside Click</h1>
-            <div className='relative'>
+            <div className='relative' ref={dropdownRef}>
                 <Button onClick={toggleDropdown} variant={"outline"} className={"w-full mt-4 justify-between"}>
                     Select an option
                     <ChevronDown className={`ml-2 h-4 w-4 ${isOpen ? "rotate-180" : ""}`} />
